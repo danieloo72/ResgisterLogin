@@ -22,7 +22,7 @@ public class RouterHandler implements HttpHandler {
             return;
         }
 
-        if (path.startsWith("/home")) {
+        if (path.startsWith("/usuarios")) {
             dogsController.handle(exchange);
             return;
         }

@@ -2,18 +2,14 @@ package controllers;
 
 import com.google.gson.JsonObject;
 import com.sun.net.httpserver.HttpExchange;
-import org.example.HttpClientDog;
-import service.HomeService;
+import service.UsuariosService;
 
 import java.io.IOException;
 import java.io.OutputStream;
-import java.net.URI;
 import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 
-public class HomeController {
+public class UsuariosController {
 
     private final HttpClient client = HttpClient.newHttpClient();
 
@@ -30,14 +26,14 @@ public class HomeController {
 
             String apiUrl;
 
-            if (path.equals("/home/register")) {
-                JsonObject result = HomeService.getInformacion(path, client);
+            if (path.equals("/usuarios/register")) {
+                JsonObject result = UsuariosService.getInformacion(path, client);
                 sendResponse(exchange, 200, result.toString());
                 return;
             }
 
-            if (path.equals("/home/login")) {
-                JsonObject result = HomeService.getInformacion(path, client);
+            if (path.equals("/usuarios/login")) {
+                JsonObject result = UsuariosService.getInformacion(path, client);
                 sendResponse(exchange, 200, result.toString());
                 return;
             }

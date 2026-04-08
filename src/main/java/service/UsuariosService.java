@@ -10,7 +10,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 
-public class HomeService {
+public class UsuariosService {
 
     private final static Gson gson = new Gson();
 
@@ -25,7 +25,7 @@ public class HomeService {
             JsonObject jsonRaiz = gson.fromJson(urlRequest, JsonObject.class);
             JsonArray results = jsonRaiz.getAsJsonArray("results");
 
-            
+
 
             return jsonRaiz;
         }
