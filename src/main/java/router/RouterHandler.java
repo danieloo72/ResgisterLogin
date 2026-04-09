@@ -2,14 +2,14 @@ package router;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
-import controllers.DogsController;
+import controllers.UsuariosController;
 
 import java.io.IOException;
 import java.io.OutputStream;
 
 public class RouterHandler implements HttpHandler {
 
-    private final DogsController dogsController = new DogsController();
+    private final UsuariosController usuariosController = new UsuariosController();
 
     @Override
     public void handle(HttpExchange exchange) throws IOException {
@@ -18,12 +18,12 @@ public class RouterHandler implements HttpHandler {
         String path = exchange.getRequestURI().getPath();
 
         if (path.startsWith("/dogs")) {
-            dogsController.handle(exchange);
+            usuariosController.handle(exchange);
             return;
         }
 
         if (path.startsWith("/usuarios")) {
-            dogsController.handle(exchange);
+            usuariosController.handle(exchange);
             return;
         }
 

@@ -38,10 +38,10 @@ public class UsuariosController {
                 return;
             }
 
-            sendResponse(exchange, 404, "Endpoint dogs no válido");
+            sendResponse(exchange, 404, "Endpoint usuarios no válido");
 
         } catch (Exception e) {
-            sendResponse(exchange, 500, "Error llamando a la API dogs");
+            sendResponse(exchange, 500, "Error llamando al RegisterLogin");
         }
     }
 

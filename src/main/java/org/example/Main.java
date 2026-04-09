@@ -19,16 +19,4 @@ public class Main {
 
         System.out.println("Servidor iniciado en http://localhost:8080");
     }
-
-    private static final String URL = "jdbc:postgresql://localhost:5432/clase";
-    private static final String USER = "postgres";
-    private static final String PASSWORD = "postgres";
-
-    public static Connection getConnection() {
-        try {
-            return DriverManager.getConnection(URL, USER, PASSWORD);
-        } catch (Exception e) {
-            throw new RuntimeException("Error conectando a PostgreSQL", e);
-        }
-    }
 }
