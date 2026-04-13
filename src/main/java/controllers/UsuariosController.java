@@ -27,16 +27,16 @@ public class UsuariosController {
             String apiUrl;
 
             if (path.equals("/usuarios/register")) {
-                JsonObject result = UsuariosService.getInformacion(path, client);
+                JsonObject result = UsuariosService.getInformacion(path, client, exchange);
                 sendResponse(exchange, 200, result.toString());
                 return;
             }
 
-            if (path.equals("/usuarios/login")) {
-                JsonObject result = UsuariosService.getInformacion(path, client);
-                sendResponse(exchange, 200, result.toString());
-                return;
-            }
+//            if (path.equals("/usuarios/login")) {
+//                JsonObject result = UsuariosService.getInformacion(path, client);
+//                sendResponse(exchange, 200, result.toString());
+//                return;
+//            }
 
             sendResponse(exchange, 404, "Endpoint usuarios no válido");
 

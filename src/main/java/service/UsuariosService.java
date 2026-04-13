@@ -1,16 +1,13 @@
 package service;
 
 import com.google.gson.Gson;
-import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.sun.net.httpserver.HttpExchange;
 import org.example.ConnectionBBDD;
-import org.example.Main;
 
 import java.io.IOException;
-import java.net.URI;
 import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 
@@ -22,28 +19,27 @@ public class UsuariosService {
     private String email;
     private String password;
 
-    public static JsonObject getInformacion(String path, HttpClient client) throws IOException, InterruptedException {
+    public static JsonObject getInformacion(String path, HttpClient client, HttpExchange exchange) throws IOException, InterruptedException {
+
+        JsonObject jsonRaiz = new JsonObject();
 
         if (path.endsWith("/register")) {
-//            path = register;
+            String body = new String(
+                    exchange.getRequestBody().readAllBytes(),
+                    StandardCharsets.UTF_8
+            );
+            System.out.println(body);
+            jsonRaiz = gson.fromJson(body, JsonObject.class);
 
-        } else if (path.endsWith("/login")) {
-//            path = login;
+            String nombre = jsonRaiz.get("nombre").getAsString();
+            String email = jsonRaiz.get("email").getAsString();
+            String password = jsonRaiz.get("password").getAsString();
 
-            String urlRequest = getRequest(path, client);
-            JsonObject jsonRaiz = gson.fromJson(urlRequest, JsonObject.class);
-            JsonArray results = jsonRaiz.getAsJsonArray("results");
-
-
-
-            return jsonRaiz;
+            System.out.println(nombre);
+            System.out.println(email);
+            System.out.println(password);
         }
-        return null;
-    }
-    public static String getRequest(String path, HttpClient client) throws IOException, InterruptedException {
-        HttpRequest request = HttpRequest.newBuilder(URI.create(path)).GET().build();
-        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-        return response.body();
+        return jsonRaiz;
     }
 
     public void insertarUsuario(int id, String nombre, String email, String password) {
